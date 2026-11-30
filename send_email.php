@@ -1,13 +1,20 @@
 <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Verify the reCAPTCHA response
-    $recaptcha_secret = "6LdLDiMqAAAAAHQj0BCmlLlXJy04iQVwJMuRZvmE";
-    $recaptcha_response = $_POST['g-recaptcha-response'];
-
-    $response = file_get_contents("https://www.google.com/recaptcha/api/siteverify?secret=$recaptcha_secret&response=$recaptcha_response");
+    // Verify the reCAPTCHA response    $recaptcha_secret = getenv('RECAPTCHA_SECRET_KEY');
+    if ($recaptcha_secret === false || $recaptcha_secret === '') {
+        http_response_code(503);
+        error_log('RECAPTCHA_SECRET_KEY is not configured.');
+        echo "The contact form is temporarily unavailable.";
+        exit;
+    }
+    $recaptcha_response = $_POST['g-recaptcha-response'];    $verification_url = 'https://www.google.com/recaptcha/api/siteverify?' . http_build_query([
+        'secret' => $recaptcha_secret,
+        'response' => $recaptcha_response,
+    ]);
+    $response = @file_get_contents($verification_url);
     $response_keys = json_decode($response, true);
 
-    if(intval($response_keys["success"]) !== 1) {
+    if (!is_array($response_keys) || empty($response_keys["success"])) {
         echo "Please complete the CAPTCHA.";
     } else {
         // CAPTCHA verified, proceed with form processing
