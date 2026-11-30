@@ -52,7 +52,7 @@ Hosted via GitHub Pages on the custom domain declared in `CNAME`.
 
 ## Notes for future maintenance
 
-- `send_email.php` has a reCAPTCHA secret key hardcoded in it. Since this repo is public, that key is exposed — worth rotating or moving to an environment variable if this handler is ever brought back into use.
+- `send_email.php` is a legacy handler and is not used by the live contact form. It requires `RECAPTCHA_SECRET_KEY` from the server environment if it is used. The previously committed key must be rotated; removing it from the current revision does not erase Git history.
 - The FAQ accordion, cookie banner, and mobile nav are all driven by `scripts.js`; check there first if any of those stop responding after a CSS/HTML edit.
 
 ## Credits
