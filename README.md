@@ -46,6 +46,8 @@ No build step required:
 - Simplest: open `index.html` directly in a browser.
 - Recommended: serve the folder with a local static server (e.g. VS Code's *Live Server* extension) so relative paths and the reCAPTCHA widget behave exactly as they do live.
 
+Run `npm test` to verify that the legacy PHP handler reads its reCAPTCHA secret from the environment and is not wired into the live Formspree contact form. Run `npm run check` to check the shared browser script's JavaScript syntax. GitHub Actions runs both checks on pull requests.
+
 ## Deployment
 
 Hosted via GitHub Pages on the custom domain declared in `CNAME`.

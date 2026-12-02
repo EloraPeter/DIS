@@ -1,0 +1,9 @@
+{
+  "name": "data-insight-solutions-site",
+  "private": true,
+  "description": "Static marketing website for Data Insight Solutions Ltd.",
+  "scripts": {
+    "test": "node tests/security-smoke.cjs",
+    "check": "node --check scripts.js"
+  }
+}
